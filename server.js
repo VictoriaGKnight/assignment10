@@ -43,6 +43,9 @@ function requireAuth(req, res, next) {
     }
 }
 
+const cors = require('cors');
+app.use(cors());
+
 // Test database connection
 async function testConnection() {
     try {
@@ -62,6 +65,18 @@ app.get('/health', (req, res) => {
         message: 'Task API is running',
         environment: process.env.NODE_ENV,
         timestamp: new Date().toISOString()
+    });
+});
+
+// API information endpoint
+// step 9
+app.get('/api/info', (req, res) => {
+    res.json({
+        name: 'Task Management API',
+        version: '1.0.0',
+        description: 'A REST API for managing tasks with JWT authentication.',
+        environment: process.env.NODE_ENV,
+        status: 'Online'
     });
 });
 
