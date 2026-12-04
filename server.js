@@ -73,7 +73,7 @@ app.get('/health', (req, res) => {
 app.get('/api/info', (req, res) => {
     res.json({
         name: 'Task Management API',
-        version: '1.0.0',
+        version: '1.0.1',
         description: 'A REST API for managing tasks with JWT authentication.',
         environment: process.env.NODE_ENV,
         status: 'Online'
